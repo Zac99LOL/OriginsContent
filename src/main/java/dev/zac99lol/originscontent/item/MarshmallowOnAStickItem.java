@@ -116,7 +116,7 @@ public class MarshmallowOnAStickItem extends Item {
 
     @Override
     public int getMaxUseTime(ItemStack stack) {
-        return 24;
+        return 20;
     }
 
     public SoundEvent getEatSound(ItemStack stack) {
