@@ -29,6 +29,7 @@ public class ReflectDmgPower extends Power {
     private final ActionFactory<Pair<Entity, Entity>>.Instance bientityAction;
 
     private DamageSource damageSource;
+    private boolean reflecting;
 
     public ReflectDmgPower(PowerType<?> type, LivingEntity entity,
                       ConditionFactory<Pair<Entity, Entity>>.Instance bientityCondition,
@@ -48,18 +49,25 @@ public class ReflectDmgPower extends Power {
 
     public void onDamage(DamageSource source, float amount) {
         Entity attacker = source.getAttacker();
-        if (attacker == null) {
+        if (attacker == null || reflecting) {
             return;
         }
 
-        if (attacker instanceof LivingEntity) {
-            float reflectedAmount = damageModifier == null ? amount : (float) damageModifier.apply(attacker, amount);
-            DamageSource reflectedSource = getDamageSource(entity.getDamageSources(), entity);
+        reflecting = true;
+        try {
+            if (attacker instanceof LivingEntity) {
+                float reflectedAmount = damageModifier == null ? amount : (float) damageModifier.apply(attacker, amount);
+                DamageSource reflectedSource = getDamageSource(entity.getDamageSources(), entity);
 
-            attacker.damage(reflectedSource, reflectedAmount);
+                attacker.damage(reflectedSource, reflectedAmount);
+            }
+
+            if (bientityAction != null) {
+                bientityAction.accept(new Pair<>(entity, attacker));
+            }
+        } finally {
+            reflecting = false;
         }
-
-        bientityAction.accept(new Pair<>(entity, attacker));
     }
 
     private DamageSource getDamageSource(DamageSources damageSources, Entity attacker) {
