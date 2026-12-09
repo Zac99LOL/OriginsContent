@@ -11,6 +11,7 @@ import dev.zac99lol.originscontent.init.ModPackets;
 import dev.zac99lol.originscontent.item.MarshmallowOnAStickItem;
 import io.github.apace100.apoli.component.PowerHolderComponent;
 import me.shedaniel.autoconfig.AutoConfig;
+import net.derfruhling.discord.socialsdk4j.Client;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
 import net.fabricmc.fabric.api.client.message.v1.ClientSendMessageEvents;
@@ -29,6 +30,7 @@ import net.minecraft.registry.Registry;
 import net.minecraft.text.Text;
 import net.minecraft.util.crash.CrashException;
 import net.minecraft.util.crash.CrashReport;
+import org.jetbrains.annotations.Nullable;
 import team.lodestar.lodestone.handlers.ScreenshakeHandler;
 import team.lodestar.lodestone.network.screenshake.PositionedScreenshakePacket;
 import team.lodestar.lodestone.network.screenshake.ScreenshakePacket;
@@ -41,10 +43,13 @@ import java.util.UUID;
 public class OriginsContentClient implements ClientModInitializer {
     private static long OUT_OF_COMBAT_TIME = -1;
     private static double COMBAT_DURATION = AutoConfig.getConfigHolder(ModConfig.class).get().combatTimeout;
+    private static DiscordClient DISCORD_CLIENT;
 
     @Override
     public void onInitializeClient() {
         OriginsContent.LOGGER.info("Initialising OriginsContent on the client...");
+
+        //DISCORD_CLIENT = DiscordClient.initialize();
 
         Registry.register(SpecialModelRenderer.SPECIAL_MODEL_RENDERER, OriginsContent.id("panorama"), new PanoramaRenderer());
 
@@ -191,6 +196,10 @@ public class OriginsContentClient implements ClientModInitializer {
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
             if (OUT_OF_COMBAT_TIME > System.currentTimeMillis()) client.getToastManager().add(new SystemToast(SystemToast.Type.PERIODIC_NOTIFICATION, Text.translatable("gui.originscontent.left_in_combat.title"), Text.translatable("gui.originscontent.left_in_combat.description")));
         });
+    }
+
+    public static @Nullable Client getDiscordClient() {
+        return DISCORD_CLIENT == null ? null : DISCORD_CLIENT.getClient();
     }
 
     public static long getOutOfCombatTime() {

@@ -126,6 +126,10 @@ repositories {
         url "https://chocolateminecraft.com/maven"
         name "Xaero's Maven"
     }
+
+    maven {
+        url "https://central.sonatype.com/repository/maven-snapshots/"
+    }
     
     mavenLocal()
 }
@@ -167,6 +171,10 @@ dependencies {
 
     modImplementation include("dev.zac99lol:neverend:1.0.0") // we don't talk about this one.
     modImplementation include("net.ludocrypt:specialmodels:1.4.10")
+    apply plugin: 'java-library'
+    implementation "com.code-disaster.steamworks4j:steamworks4j:1.10.0"
+    implementation "com.code-disaster.steamworks4j:steamworks4j-lwjgl3:1.10.0"
+    implementation include("net.derfruhling.discord:socialsdk4j:1.0-SNAPSHOT")
 }
 
 processResources {
