@@ -7,6 +7,7 @@
     "MobEntityAccessor",
     "action_on_reeling.AnchorbladeEntityMixin",
     "action_on_thunder_crash.ServerPlayNetworkingMixin",
+    "advancement_criterion.PlayerAdvancementTrackerMixin",
     "armor_stand_placement.ArmorStandItemMixin",
     "back_slot.BackWeaponComponentMixin",
     "back_slot.SlotMixin",

@@ -7,14 +7,14 @@
 			"text": "Neverend"
 		},
 		"description": {
-			"text": "Welcome to Neverend, an endless aquatic prison filled with fish and friends!",
+			"text": "Welcome to Neverend, an endless aquatic prison filled with fish and friends!\nThe Neverend Advancements and Progession Guide for the SMP",
 			"color": "dark_aqua"
 		},
-		"background": "liminalpools:textures/block/abyssteel.png",
 		"frame": "challenge",
 		"show_toast": false,
 		"announce_to_chat": false
-	},	
+	},
+	"parent": "background:origins/root",
 	"criteria": {
 		"enter_dimension": {
 			"trigger": "minecraft:changed_dimension",

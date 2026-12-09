@@ -3,6 +3,7 @@ package dev.zac99lol.originscontent;
 import com.mojang.authlib.GameProfile;
 import com.pvpranked.entity.WindChargeEntity;
 import dev.zac99lol.neverend.index.ModDimension;
+import dev.zac99lol.originscontent.advancement.criterion.AdvancementCriterion;
 import dev.zac99lol.originscontent.apoli.power.CancelInventoryActionsPower;
 import dev.zac99lol.originscontent.command.MapCommand;
 import dev.zac99lol.originscontent.command.RainbowCommand;
@@ -27,6 +28,7 @@ import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.fabricmc.fabric.api.resource.ResourcePackActivationType;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.advancement.Advancement;
+import net.minecraft.advancement.criterion.Criteria;
 import net.minecraft.block.DispenserBlock;
 import net.minecraft.block.dispenser.ProjectileDispenserBehavior;
 import net.minecraft.entity.Entity;
@@ -120,6 +122,8 @@ public class OriginsContent implements ModInitializer {
         ModBlocks.initialize();
         ModBlockEntities.initialize();
         ModSoundEvents.initialize();
+
+        Criteria.register(AdvancementCriterion.INSTANCE);
 
         // origins / apoli shit
         ModPowers.initialize();
