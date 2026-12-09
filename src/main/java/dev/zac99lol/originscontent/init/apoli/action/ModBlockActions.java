@@ -40,7 +40,6 @@ public interface ModBlockActions {
 
     ActionFactory<Triple<World, BlockPos, Direction>> SCREENSHAKE_AROUND = createAction("screenshake_around", new ActionFactory<>(OriginsContent.id("screenshake_around"),
         new SerializableData()
-            .add("radius", SerializableDataTypes.DOUBLE)
             .add("duration", SerializableDataTypes.INT)
             .add("intensity", ModDataTypes.INTENSITY)
             .add("easing", ModDataTypes.EASING, null)
@@ -79,7 +78,7 @@ public interface ModBlockActions {
             else packet.setEasing(easing);
 
             packet.encode(buf);
-            PlayerLookup.around(serverWorld, triple.getMiddle().toCenterPos(), data.getDouble("radius")).forEach(player -> ServerPlayNetworking.send(player, ModPackets.POSITIONED_SCREENSHAKE, buf));
+            PlayerLookup.tracking(serverWorld, triple.getMiddle()).forEach(player -> ServerPlayNetworking.send(player, ModPackets.POSITIONED_SCREENSHAKE, buf));
         }));
 
     private static ActionFactory<Triple<World, BlockPos, Direction>> createAction(String id, ActionFactory<Triple<World, BlockPos, Direction>> action) {
