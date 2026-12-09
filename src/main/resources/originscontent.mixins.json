@@ -49,6 +49,7 @@
     "neverend_advancements.PoolfishItemMixin",
     "neverend_advancements.ServerPlayerEntityMixin",
     "neverend_advancements.SonarBlockMixin",
+    "neverend_command_suggestions.SuggestionsMixin",
     "neverend_no_origin.PowerMixin",
     "neverend_no_origin.ValueModifyingPowerMixin",
     "no_black_rain_ink_placement.DefileMixin",
