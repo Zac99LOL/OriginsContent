@@ -47,6 +47,7 @@
   "mixins": [
     "fuck_your_weather_sounds.DefileClientMixin",
     "marshmallow_bullshit.LivingEntityMixin",
+    "neverend_changes.ControlsHandlerMixin",
     "neverend_changes.IrisMixin",
     "neverend_changes.JadeOverlayRendererMixin",
     "neverend_changes.MinimapRendererMixin",
