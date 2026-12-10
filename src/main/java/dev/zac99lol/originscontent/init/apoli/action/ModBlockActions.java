@@ -6,6 +6,8 @@ import dev.zac99lol.originscontent.api.DefileApi;
 import dev.zac99lol.originscontent.apoli.ConditionalChoiceAction;
 import dev.zac99lol.originscontent.init.ModPackets;
 import dev.zac99lol.originscontent.init.apoli.ModDataTypes;
+import doctor4t.defile.command.DefileCommand;
+import doctor4t.defile.world.Inksplosion;
 import io.github.apace100.apoli.data.ApoliDataTypes;
 import io.github.apace100.apoli.power.factory.action.ActionFactory;
 import io.github.apace100.apoli.registry.ApoliRegistries;
@@ -72,6 +74,15 @@ public interface ModBlockActions {
 
                 packet.encode(buf);
                 PlayerLookup.tracking(serverWorld, triple.getMiddle()).forEach(player -> ServerPlayNetworking.send(player, ModPackets.POSITIONED_SCREENSHAKE, buf));
+            }));
+        register(new ActionFactory<>(OriginsContent.id("defile.inksplosion"),
+            new SerializableData()
+                .add("radius", SerializableDataTypes.FLOAT, 0f),
+            (data, triple) -> {
+                BlockPos blockPos = triple.getMiddle();
+                float radius = data.getFloat("radius") != 0 ? data.getFloat("radius") : DefileCommand.getInkSpreadPower();
+                Inksplosion inksplosion = new Inksplosion(triple.getLeft(), null, blockPos.getX(), blockPos.getY(), blockPos.getZ(), radius);
+                inksplosion.tick();
             }));
     }
     
